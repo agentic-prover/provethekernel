@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prove the Kernel</title>
+<meta name="description" content="A public log of Linux kernel patches, CVEs and third-party coverage from the Prove the Kernel effort.">
+<style>
+  :root {
+    --bg: #fbfaf7; --panel: #ffffff; --ink: #1b1d1f; --muted: #5d6469;
+    --line: #e2dfd8; --accent: #0b6b4f; --accent-soft: #e3f1ec;
+    --high: #a8321f; --high-soft: #f8e5e1; --med: #8a5a00; --med-soft: #f7ecd4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #121416; --panel: #1a1d20; --ink: #e9e7e2; --muted: #9aa1a6;
+      --line: #2c3135; --accent: #5cc9a4; --accent-soft: #17302a;
+      --high: #f08a78; --high-soft: #3a1f1b; --med: #e5b455; --med-soft: #33290f;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+  header { padding: 72px 0 40px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; margin: 12px 0 16px; letter-spacing: -.02em; }
+  .lede { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0; }
+
+  section { padding: 44px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 24px; margin: 0 0 6px; letter-spacing: -.01em; }
+  h3 { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 32px 0 12px; font-weight: 600; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+  .stat { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .stat b { display: block; font-size: 34px; line-height: 1.1; letter-spacing: -.02em; }
+  .stat span { font-size: 14px; color: var(--muted); }
+
+  .cves { display: grid; gap: 12px; }
+  .cve { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px;
+         display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; }
+  .cve .id { font-weight: 600; font-size: 17px; }
+  .cve .where { color: var(--muted); font-size: 15px; grid-column: 1; }
+  .badge { grid-row: 1 / span 2; grid-column: 2; font-size: 13px; font-weight: 600; padding: 5px 11px; border-radius: 999px; white-space: nowrap; }
+  .badge.high { color: var(--high); background: var(--high-soft); }
+  .badge.med { color: var(--med); background: var(--med-soft); }
+  .note { background: var(--accent-soft); border-radius: 10px; padding: 14px 18px; margin-top: 16px; font-size: 15px; }
+
+  ul.refs { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
+  ul.refs li { display: grid; grid-template-columns: 190px 1fr; gap: 4px 20px; padding: 13px 18px; border-top: 1px solid var(--line); }
+  ul.refs li:first-child { border-top: 0; }
+  ul.refs .org { font-weight: 600; }
+  ul.refs .what { color: var(--muted); font-size: 15px; }
+  ul.refs .links { grid-column: 2; font-size: 14px; overflow-wrap: anywhere; }
+  ul.refs .links a { display: block; }
+
+  footer { padding: 32px 0 64px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 640px) {
+    header { padding-top: 48px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    ul.refs li { grid-template-columns: 1fr; }
+    ul.refs .links { grid-column: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Results log</div>
+    <h1>Prove the Kernel</h1>
+    <p class="lede">A public record of the Linux kernel patches we have landed, the vulnerabilities they fixed, and who has written about them.</p>
+  </div>
+</header>
+
+<main>
+
+<section id="2026-12">
+  <div class="wrap">
+    <h2>December 2026</h2>
+    <p class="sub">55 kernel patches accepted this month. Three of the fixed bugs received CVE identifiers.</p>
+
+    <div class="stats">
+      <div class="stat"><b>55</b><span>patches accepted</span></div>
+      <div class="stat"><b>45</b><span>merged into mainline</span></div>
+      <div class="stat"><b>10</b><span>queued by maintainers</span></div>
+      <div class="stat"><b>3</b><span>CVEs assigned</span></div>
+    </div>
+
+    <h3>CVEs</h3>
+    <div class="cves">
+      <div class="cve">
+        <a class="id mono" href="https://www.cve.org/CVERecord?id=CVE-2026-157436">CVE-2026-157436</a>
+        <span class="badge high">High · CVSS 7.1</span>
+        <span class="where">hwmon · assessed by Tenable</span>
+      </div>
+      <div class="cve">
+        <a class="id mono" href="https://www.cve.org/CVERecord?id=CVE-2026-146026">CVE-2026-146026</a>
+        <span class="badge med">Medium · CVSS 5.5</span>
+        <span class="where">SELinux / XFRM · assessed by SUSE</span>
+      </div>
+      <div class="cve">
+        <a class="id mono" href="https://www.cve.org/CVERecord?id=CVE-2026-157450">CVE-2026-157450</a>
+        <span class="badge med">Medium · CVSS 5.5</span>
+        <span class="where">ALSA · assessed by Tenable</span>
+      </div>
+    </div>
+    <p class="note">All three fixes shipped in <strong>Linux 7.4</strong>, with <strong>10 backports</strong> to stable kernel branches.</p>
+
+    <h3>Linux distributions and vendors</h3>
+    <ul class="refs">
+      <li><span class="org">Red Hat</span><span class="what">Security advisory and severity assessment</span>
+        <span class="links"><a href="https://access.redhat.com/security/cve/CVE-2026-146026">access.redhat.com/security/cve/CVE-2026-146026</a></span></li>
+      <li><span class="org">AWS</span><span class="what">Amazon Linux security assessment</span>
+        <span class="links"><a href="https://explore.alas.aws.amazon.com/CVE-2026-157450.html">explore.alas.aws.amazon.com/CVE-2026-157450.html</a></span></li>
+      <li><span class="org">Canonical (Ubuntu)</span><span class="what">Vulnerability and package status</span>
+        <span class="links"><a href="https://ubuntu.com/security/CVE-2026-146026">ubuntu.com/security/CVE-2026-146026</a></span></li>
+      <li><span class="org">SUSE</span><span class="what">Fixes released for openSUSE Tumbleweed</span>
+        <span class="links"><a href="https://www.suse.com/security/cve/CVE-2026-146026.html">suse.com/security/cve/CVE-2026-146026.html</a></span></li>
+      <li><span class="org">Debian</span><span class="what">Fixes in Debian 12 LTS and Debian unstable packages</span>
+        <span class="links"><a href="https://security-tracker.debian.org/tracker/DLA-5006-1">security-tracker.debian.org/tracker/DLA-5006-1</a></span></li>
+      <li><span class="org">BellSoft</span><span class="what">SELinux fix incorporated into Alpaquita Linux 25 LTS and Stream</span>
+        <span class="links"><a href="https://docs.bell-sw.com/security/cves/CVE-2026-146026/">docs.bell-sw.com/security/cves/CVE-2026-146026/</a></span></li>
+    </ul>
+
+    <h3>Vulnerability databases and public bodies</h3>
+    <ul class="refs">
+      <li><span class="org">NIST</span><span class="what">National Vulnerability Database</span>
+        <span class="links"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157450">nvd.nist.gov/vuln/detail/CVE-2026-157450</a></span></li>
+      <li><span class="org">ENISA</span><span class="what">European Vulnerability Database entry (cross-reference)</span>
+        <span class="links"><a href="https://www.openadvisories.org/vuln/CVE-2026-157436">openadvisories.org/vuln/CVE-2026-157436</a></span></li>
+      <li><span class="org">BSI CERT-Bund</span><span class="what">German federal security advisory (mirror)</span>
+        <span class="links"><a href="https://www.openadvisories.org/advisory/WID-SEC-2026-5495">openadvisories.org/advisory/WID-SEC-2026-5495</a></span></li>
+      <li><span class="org">GitHub</span><span class="what">Advisory Database</span>
+        <span class="links"><a href="https://github.com/advisories/GHSA-mx36-7jj2-fpr3">github.com/advisories/GHSA-mx36-7jj2-fpr3</a></span></li>
+      <li><span class="org">Google OSV</span><span class="what">Open-source vulnerability database</span>
+        <span class="links"><a href="https://osv.dev/vulnerability/CVE-2026-157450">osv.dev/vulnerability/CVE-2026-157450</a></span></li>
+      <li><span class="org">Civil Infrastructure Platform</span><span class="what">Weekly kernel security report</span>
+        <span class="links"><a href="https://lists.cip-project.org/g/cip-dev/topic/kernel_cve_report_new_cve/122800707">lists.cip-project.org/g/cip-dev/topic/…/122800707</a></span></li>
+    </ul>
+
+    <h3>Security vendors</h3>
+    <ul class="refs">
+      <li><span class="org">Tenable</span><span class="what">Two dedicated Nessus detection plugins</span>
+        <span class="links">
+          <a href="https://www.tenable.com/plugins/nessus/613215">tenable.com/plugins/nessus/613215</a>
+          <a href="https://www.tenable.com/plugins/nessus/613121">tenable.com/plugins/nessus/613121</a>
+        </span></li>
+      <li><span class="org">Cloudflare</span><span class="what">Vulnerability tracking</span>
+        <span class="links"><a href="https://radar.cloudflare.com/zero-wire/cves/CVE-2026-157450">radar.cloudflare.com/zero-wire/cves/CVE-2026-157450</a></span></li>
+      <li><span class="org">Aqua Security</span><span class="what">Vulnerability database</span>
+        <span class="links"><a href="https://avd.aquasec.com/nvd/2026/cve-2026-157450/">avd.aquasec.com/nvd/2026/cve-2026-157450/</a></span></li>
+      <li><span class="org">Vulners</span><span class="what">Vulnerability intelligence</span>
+        <span class="links"><a href="https://vulners.com/nessus/UNPATCHED_CVE_2026_157450.NASL">vulners.com/nessus/UNPATCHED_CVE_2026_157450.NASL</a></span></li>
+      <li><span class="org">SECURITM</span><span class="what">Vulnerability catalog</span>
+        <span class="links"><a href="https://service.securitm.ru/vm/vulnerability/cve/show/CVE-2026-157450">service.securitm.ru/vm/vulnerability/cve/show/CVE-2026-157450</a></span></li>
+    </ul>
+
+    <h3>Press and community</h3>
+    <ul class="refs">
+      <li><span class="org">LWN.net</span><span class="what">Linux release announcement with authorship credit for all three patches</span>
+        <span class="links"><a href="https://lwn.net/Articles/1111668/">lwn.net/Articles/1111668/</a></span></li>
+      <li><span class="org">OpenNET</span><span class="what">Kernel changelog with authorship credit</span>
+        <span class="links"><a href="https://opennet.ru/kernel/6.1.196.html">opennet.ru/kernel/6.1.196.html</a></span></li>
+      <li><span class="org">Développeur Full Stack</span><span class="what">Technical overview of the SELinux vulnerability</span>
+        <span class="links"><a href="https://developpeur-full-stack.fr/securite/dfs-cve-cve-2026-146026/">developpeur-full-stack.fr/securite/dfs-cve-cve-2026-146026/</a></span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Severity ratings are the published vendor assessments named beside each CVE. Last updated 26 December 2026.</div>
+</footer>
+
+</body>
+</html>
